@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-062531-82F5-finch-unimodular-zerofree-six",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "There is no $6\\times 6$ unimodular zerofree integer matrix $M$ such that $\\alpha(M)=\\beta(M)=3$, where $\\alpha(M)=\\max_{1\\le i,j\\le 6}|M_{ij}|$ and $\\beta(M)=\\max_{1\\le i,j\\le 6}|(M^{-1})_{ij}|$.",
+          "title": "Finch’s Conjecture 4 on order-six unimodular zerofree matrices",
+          "value": "Settling this case determines whether the exact pair (3, 3) belongs to the size spectrum of order-six unimodular zerofree matrices. It gives the existence information needed before counting orbits for that pair."
+        },
+        "zh": {
+          "statement": "不存在满足 $\\alpha(M)=\\beta(M)=3$ 的 $6\\times 6$ 幺模无零整数矩阵 $M$，其中 $\\alpha(M)=\\max_{1\\le i,j\\le 6}|M_{ij}|$，$\\beta(M)=\\max_{1\\le i,j\\le 6}|(M^{-1})_{ij}|$。",
+          "title": "芬奇关于六阶幺模无零矩阵的猜想 4",
+          "value": "本题决定六阶幺模无零矩阵能否取得准确的大小组合 (3, 3)，也为进一步计数这组参数下的轨道提供存在性信息。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Steven Finch"
+        ],
+        "locator": "arXiv:2605.03691v4. §5, Conjecture 4, printed and PDF p. 7. The introduction on p. 1 defines unimodularity, zerofreeness, and the two entrywise maxima. 第 5 节猜想 4，印刷及 PDF 第 7 页。第 1 页引言定义了幺模性、无零性和两个逐项绝对值最大值。",
+        "path": "README.md",
+        "prior_credit": "Steven Finch posed Conjecture 4 in §5 of arXiv:2605.03691v4. TrureTuring formally refuted the full conjecture with an order-six integer matrix and its integral inverse in Trureturing.OpenProblems.FinchUnimodularZerofree.result at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+        "revision": "e82e6417a3db8f0807b023747f437405a9851c54",
+        "sha256": "283e1d6a77308e8e36a3614b844449f17f3a7c15482ad27e91ba815b6b9800b5"
+      },
+      "state": "preparing",
+      "target_digest": "976273609f59ca67c18ca09204d7db13cf00eac4045e578d78b69498a77d37ea"
+    }
+  }
 }
