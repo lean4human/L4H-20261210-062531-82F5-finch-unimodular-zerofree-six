@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$6\\times 6$ unimodular zerofree integer matrix $M$",
+      "id": "matrix-domain",
+      "lean_fragment": "∀ M : Matrix (Fin 6) (Fin 6) ℤ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Unimodular means $\\det M=\\pm 1$, so $M^{-1}$ also has integer entries.",
+      "id": "unimodularity",
+      "lean_fragment": "∀ M : Matrix (Fin 6) (Fin 6) ℤ,\n    IsUnit M.det →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Zerofree means that for every $1\\le i,j\\le 6$, both $M_{ij}\\ne 0$ and $(M^{-1})_{ij}\\ne 0$.",
+      "id": "zerofreeness",
+      "lean_fragment": "((∀ i j : Fin 6, M i j ≠ 0) ∧ (∀ i j : Fin 6, (M⁻¹) i j ≠ 0)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\alpha(M)=\\max_{1\\le i,j\\le 6}|M_{ij}|$ and $\\beta(M)=\\max_{1\\le i,j\\le 6}|(M^{-1})_{ij}|$.",
+      "id": "entrywise-maxima",
+      "lean_fragment": "private def finchSixMaxAbsEntry (M : Matrix (Fin 6) (Fin 6) ℤ) : ℕ :=\n  (Finset.univ : Finset (Fin 6 × Fin 6)).sup (fun ij => (M ij.1 ij.2).natAbs)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There is no $6\\times 6$ unimodular zerofree integer matrix $M$ such that $\\alpha(M)=\\beta(M)=3$",
+      "id": "nonexistence",
+      "lean_fragment": "finchSixMaxAbsEntry M = 3 →\n    finchSixMaxAbsEntry (M⁻¹) = 3 →\n    False",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e82e6417a3db8f0807b023747f437405a9851c54",
+  "reading": {
+    "en": {
+      "contribution": "Conjecture 4 asks whether the exact pair (3, 3) occurs at order six. The Lean target expresses Finch’s nonexistence assertion over integer matrices and exposes both maximum conditions.",
+      "credit": "Steven Finch posed Conjecture 4 in §5 of arXiv:2605.03691v4. TrureTuring later gave an explicit formal counterexample in FinchUnimodularZerofree.result at commit 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+      "motivation": "Finch studies unimodular integer matrices in which all entries of both the matrix and its inverse are nonzero and both arrays have small maximum entry magnitudes.",
+      "statement": "There is no $6\\times 6$ unimodular zerofree integer matrix $M$ such that $\\alpha(M)=\\beta(M)=3$, where $\\alpha(M)=\\max_{1\\le i,j\\le 6}|M_{ij}|$ and $\\beta(M)=\\max_{1\\le i,j\\le 6}|(M^{-1})_{ij}|$.",
+      "title": "Finch’s Conjecture 4 on order-six unimodular zerofree matrices"
+    },
+    "zh": {
+      "contribution": "猜想 4 问六阶情形能否恰好取得大小组合 (3, 3)。Lean 目标保留了芬奇的非存在性断言，并分别写出原矩阵与逆矩阵的最大值条件。",
+      "credit": "Steven Finch 在 arXiv:2605.03691v4 第 5 节提出猜想 4。TrureTuring 随后在提交 60e05b8f00446405fcf3d4251896a4c004852ef7 的 FinchUnimodularZerofree.result 中给出形式化反例。",
+      "motivation": "芬奇研究矩阵及其逆矩阵均无零项的幺模整数矩阵，尤其关注两者的元素绝对值最大值都较小的情形。",
+      "statement": "不存在满足 $\\alpha(M)=\\beta(M)=3$ 的 $6\\times 6$ 幺模无零整数矩阵 $M$，其中 $\\alpha(M)=\\max_{1\\le i,j\\le 6}|M_{ij}|$，$\\beta(M)=\\max_{1\\le i,j\\le 6}|(M^{-1})_{ij}|$。",
+      "title": "芬奇关于六阶幺模无零矩阵的猜想 4"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-062531-82F5-finch-unimodular-zerofree-six",
+  "review_scope": {
+    "boundary_cases": "Both determinant signs are included. All 36 positions in each array are checked, including endpoints and diagonal positions. Each maximum is exactly three and attained. The determinant premise guarantees the usual inverse.",
+    "correspondence": {
+      "conclusion": "For every matrix, the hypotheses imply False. This is the nonexistence assertion in Conjecture 4.",
+      "correspondence": "Label the six positions by i − 1 in Lean. Finset.univ.sup of natAbs enumerates the entry magnitudes. IsUnit over ℤ gives determinant ±1 and makes the nonsingular inverse the ordinary integral inverse.",
+      "definitions": "The integer determinant must be a unit, both the matrix and its ordinary inverse must be entrywise nonzero, and each size is its entrywise maximum absolute value.",
+      "hypotheses": "The target uses order six over ℤ, an integer-unit determinant, two universally quantified entry tests, and an exact maximum of three for each of the two arrays.",
+      "reviewer": "site-review-py7ZePo9FZ7gquy2ReoWyTHggSfZijfB9xDgR1-w6b0",
+      "scope": "The signed-permutation orbits described on pp. 1–2 have representatives and preserve every predicate in Conjecture 4. For N = P M Q, the inverse is Q⁻¹ M⁻¹ P⁻¹, so both arrays keep their multiset of absolute values. Nonexistence among representatives is equivalent to nonexistence among all matrices. The scope is the single pair (3, 3) at order six.",
+      "source_statement": "In arXiv:2605.03691v4 §5, p. 7, Finch says “No 6 × 6 matrices exist that are tied to α = β = 3.” The introduction on p. 1 supplies the mathematical definitions."
+    },
+    "dependencies": "The target uses Mathlib.LinearAlgebra.Matrix.NonsingularInverse and defines its finite maximum locally. TrureTuring is used on the separate disproof side. The source correspondence uses Finch’s definitions and signed-permutation convention.",
+    "domains": "M belongs to Matrix (Fin 6) (Fin 6) ℤ. Row and column indices in print run from 1 to 6. Lean separately ranges over both zero-based Fin 6 indices, and the two magnitudes are natural numbers.",
+    "nonvacuity": "The later pinned TrureTuring result supplies an order-six matrix and its integral inverse meeting all four premises. This witness makes the negation of the full nonexistence assertion concrete.",
+    "preparer": "site-publication-e82e6417a3db8f0807b023747f437405a9851c54",
+    "reviewer": "site-review-py7ZePo9FZ7gquy2ReoWyTHggSfZijfB9xDgR1-w6b0",
+    "source_sha256": "283e1d6a77308e8e36a3614b844449f17f3a7c15482ad27e91ba815b6b9800b5",
+    "target_digest": "976273609f59ca67c18ca09204d7db13cf00eac4045e578d78b69498a77d37ea"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Steven Finch"
+    ],
+    "locator": "arXiv:2605.03691v4. §5, Conjecture 4, printed and PDF p. 7. The introduction on p. 1 defines unimodularity, zerofreeness, and the two entrywise maxima. 第 5 节猜想 4，印刷及 PDF 第 7 页。第 1 页引言定义了幺模性、无零性和两个逐项绝对值最大值。",
+    "path": "README.md",
+    "prior_credit": "Steven Finch posed Conjecture 4 in §5 of arXiv:2605.03691v4. TrureTuring formally refuted the full conjecture with an order-six integer matrix and its integral inverse in Trureturing.OpenProblems.FinchUnimodularZerofree.result at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+    "revision": "e82e6417a3db8f0807b023747f437405a9851c54",
+    "sha256": "283e1d6a77308e8e36a3614b844449f17f3a7c15482ad27e91ba815b6b9800b5"
+  },
+  "source_digest": "283e1d6a77308e8e36a3614b844449f17f3a7c15482ad27e91ba815b6b9800b5",
+  "sources": {
+    "README.md": {
+      "sha256": "283e1d6a77308e8e36a3614b844449f17f3a7c15482ad27e91ba815b6b9800b5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.NonsingularInverse\n\n/-- The entrywise maximum absolute value of a six-by-six integer matrix. -/\nprivate def finchSixMaxAbsEntry (M : Matrix (Fin 6) (Fin 6) ℤ) : ℕ :=\n  (Finset.univ : Finset (Fin 6 × Fin 6)).sup (fun ij => (M ij.1 ij.2).natAbs)\n\n/-- Finch's Conjecture 4 on unimodular zerofree matrices of order six. -/\ndef wishpool_target_prop : Prop :=\n  ∀ M : Matrix (Fin 6) (Fin 6) ℤ,\n    IsUnit M.det →\n    ((∀ i j : Fin 6, M i j ≠ 0) ∧ (∀ i j : Fin 6, (M⁻¹) i j ≠ 0)) →\n    finchSixMaxAbsEntry M = 3 →\n    finchSixMaxAbsEntry (M⁻¹) = 3 →\n    False\n",
+    "state": "preparing",
+    "target_digest": "976273609f59ca67c18ca09204d7db13cf00eac4045e578d78b69498a77d37ea"
+  },
+  "target_id": "proposition"
+}

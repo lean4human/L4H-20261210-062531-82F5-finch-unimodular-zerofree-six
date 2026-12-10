@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Printed endpoints 1 and 6 correspond to Lean indices 0 and 5. Entries on the diagonal and all entries on the edges are within the quantified square.",
+      "clause": "matrix-domain",
+      "conclusion": "For each matrix in this domain the remaining implications prohibit the simultaneous satisfaction of Finch’s conditions, which is the universal form of nonexistence.",
+      "definitions": "An integer matrix of order six means a square array of integers on the two six-element index sets. Subtracting one from each printed index gives the Lean indexing.",
+      "dependencies": "The Matrix type from the imported Mathlib module uses Fin 6 for both indices and ℤ for entries. The indexing change uses the order-preserving relabelling by subtraction of one.",
+      "hypotheses": "The coefficient ring and the dimension are built into the type of M. A candidate must then satisfy the determinant, entry and maximum conditions that follow the binder.",
+      "nonvacuity": "The domain contains the six-by-six integer identity matrix. The fixed TrureTuring refutation supplies an element of this very domain satisfying all the hypotheses.",
+      "quantifiers": "The binder ranges over every integer matrix with exactly six rows and six columns. Each Fin 6 in the matrix type indexes one of the two axes.",
+      "scope_and_credit": "Finch fixes order six in §5 and the integer coefficient domain in the introduction. The target quantifies over every representative of each orbit, which preserves the existence question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both determinant signs qualify. Determinant zero and integer determinants of larger absolute value fail the unit hypothesis, so the total Lean inverse outside the unit case has no bearing.",
+      "clause": "unimodularity",
+      "conclusion": "Only a candidate with unit determinant can meet the premises that lead to False. The proof obligation concerns unimodular matrices with the specified entry properties.",
+      "definitions": "The units in ℤ are 1 and −1, so IsUnit M.det expresses the stated determinant criterion. The unit determinant gives an inverse with integer entries.",
+      "dependencies": "Mathlib provides the determinant, the integer unit predicate and the nonsingular inverse. A unit determinant ensures that the Mathlib inverse agrees with the ordinary matrix inverse.",
+      "hypotheses": "IsUnit M.det is an explicit implication premise and applies before the two inverse conditions. Every candidate used to test the conclusion thus has a genuine integral inverse.",
+      "nonvacuity": "The identity exhibits a unit determinant in this domain. In the fixed refutation, result obtains the witness determinant unit from its recorded integer right inverse.",
+      "quantifiers": "The determinant condition applies to the same universally quantified M used in the entry and maximum tests. Both allowed determinant signs are included.",
+      "scope_and_credit": "Finch defines unimodularity on p. 1. The target uses exactly that integer criterion and applies it to the order-six case stated on p. 7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The entry tests cover all positions including the diagonal and the two index endpoints. Integers of either sign satisfy an entry test whenever their value differs from zero.",
+      "clause": "zerofreeness",
+      "conclusion": "A zero in either array makes the conjunction false. Thus reaching the contradiction requires both arrays to be fully nonvanishing.",
+      "definitions": "Finch’s zerofreeness is the conjunction of entrywise nonvanishing in M and in its inverse. Lean spells out both predicates with its integer inequality to zero.",
+      "dependencies": "The Lean conjuncts evaluate entries of M and of Mathlib’s inverse using the same Fin 6 index type. The preceding unit premise supplies ordinary inverse semantics.",
+      "hypotheses": "The conjunction is one implication premise on the same M that satisfies IsUnit M.det. The inverse predicate uses the true integral inverse on that premise.",
+      "nonvacuity": "The fixed theorem result records a witness whose two arrays satisfy the entry tests individually. Its inverse equality identifies the second array with the required inverse.",
+      "quantifiers": "The target quantifies independently over every row and column of M and over every row and column of its inverse. Each of the two tests covers 36 entries.",
+      "scope_and_credit": "The two-array definition is Finch’s on p. 1. It carries over intact to the nonexistence statement in §5 for the order-six case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The supremum covers 36 entries, including each boundary index. The natural absolute value sends both 3 and −3 to 3, allowing either sign to attain the maximum.",
+      "clause": "entrywise-maxima",
+      "conclusion": "Each of the two maxima independently appears in an equality to three. These are exact attained entry magnitudes because the finite index set is nonempty.",
+      "definitions": "The sup on the finite nonempty index set of natAbs values is the usual maximum entry magnitude. Applying the same function to M⁻¹ gives beta.",
+      "dependencies": "The definition uses Finset.univ, Finset.sup and Int.natAbs from Mathlib. The nonempty finite domain turns that supremum into an attained maximum.",
+      "hypotheses": "The maximum function is defined on all six-by-six integer arrays. In the target it is applied to M and, under the determinant premise, to its integral inverse.",
+      "nonvacuity": "The fixed upstream result evaluates both maxima for its witness and records that each equals three. Its alpha and beta use the same finite supremum as the target.",
+      "quantifiers": "Each maximum ranges over every pair in the Cartesian product of the two six-element index sets. The bound variables denote indices in the array to which the function is applied.",
+      "scope_and_credit": "The two maxima are the entrywise quantities of Finch’s p. 1 introduction. The same definitions apply at the exact pair stated in §5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An entry magnitude of three must occur in each array and larger magnitudes fail the corresponding equality. Changing the order or either exact maximum changes the source case.",
+      "clause": "nonexistence",
+      "conclusion": "The target concludes False under those premises, carrying the nonexistence direction. An example meeting every premise therefore refutes the target.",
+      "definitions": "The equality chain sets alpha and beta each to the integer magnitude three. The Lean implications also expand unimodularity and both sets of nonzero entries.",
+      "dependencies": "The target depends on Mathlib for its matrix operations and finite maxima. The separate Solution.lean cites the fixed upstream declaration whose claim unfolds to this target.",
+      "hypotheses": "Unit determinant, zerofreeness of both arrays and the two equalities to three apply to the same matrix of order six. All four implications must receive their premises.",
+      "nonvacuity": "TrureTuring’s fixed result supplies a counterexample meeting all premises. That independent declaration settles the negation and confirms the combined premises are satisfiable.",
+      "quantifiers": "Finch asserts there exists no matrix with all of the listed properties. Universally introducing a matrix and deriving False from their conjunction expresses that assertion.",
+      "scope_and_credit": "Finch posed Conjecture 4 on p. 7. The later TrureTuring theorem refutes the full order-six nonexistence claim. Orbit counts and the neighboring parameter values are separate questions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "63041a5faa8d73bda043ef0e145f92d1013450a7036dda71b655309a32ad1292",
+  "repository": "lean4human/L4H-20261210-062531-82F5-finch-unimodular-zerofree-six",
+  "reviewer_operation": "site-review-py7ZePo9FZ7gquy2ReoWyTHggSfZijfB9xDgR1-w6b0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and definitions cover the full claim in Finch’s §5, p. 7, read under his pp. 1–2 conventions. The five clauses account for the integer order-six domain, the determinant-unit restriction, both universally quantified nonzero-entry predicates, both entrywise absolute maxima, and the exact values and nonexistence direction. Independent signed permutations preserve absolute entries of the matrix and inverse as well as unimodularity, so quantification over all matrices gives the same nonexistence assertion as quantification over canonical representatives. The adjacent enumeration cases and the later extremum conjecture have their own parameters and conclusions.",
+  "source_digest": "283e1d6a77308e8e36a3614b844449f17f3a7c15482ad27e91ba815b6b9800b5",
+  "target_id": "proposition"
+}
