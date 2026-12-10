@@ -24,6 +24,30 @@
           "value": "本题决定六阶幺模无零矩阵能否取得准确的大小组合 (3, 3)，也为进一步计数这组参数下的轨道提供存在性信息。"
         }
       },
+      "review": {
+        "boundary_cases": "Both determinant signs are included. All 36 positions in each array are checked, including endpoints and diagonal positions. Each maximum is exactly three and attained. The determinant premise guarantees the usual inverse.",
+        "correspondence": {
+          "conclusion": "For every matrix, the hypotheses imply False. This is the nonexistence assertion in Conjecture 4.",
+          "correspondence": "Label the six positions by i − 1 in Lean. Finset.univ.sup of natAbs enumerates the entry magnitudes. IsUnit over ℤ gives determinant ±1 and makes the nonsingular inverse the ordinary integral inverse.",
+          "definitions": "The integer determinant must be a unit, both the matrix and its ordinary inverse must be entrywise nonzero, and each size is its entrywise maximum absolute value.",
+          "hypotheses": "The target uses order six over ℤ, an integer-unit determinant, two universally quantified entry tests, and an exact maximum of three for each of the two arrays.",
+          "reviewer": "site-review-py7ZePo9FZ7gquy2ReoWyTHggSfZijfB9xDgR1-w6b0",
+          "scope": "The signed-permutation orbits described on pp. 1–2 have representatives and preserve every predicate in Conjecture 4. For N = P M Q, the inverse is Q⁻¹ M⁻¹ P⁻¹, so both arrays keep their multiset of absolute values. Nonexistence among representatives is equivalent to nonexistence among all matrices. The scope is the single pair (3, 3) at order six.",
+          "source_statement": "In arXiv:2605.03691v4 §5, p. 7, Finch says “No 6 × 6 matrices exist that are tied to α = β = 3.” The introduction on p. 1 supplies the mathematical definitions."
+        },
+        "dependencies": "The target uses Mathlib.LinearAlgebra.Matrix.NonsingularInverse and defines its finite maximum locally. TrureTuring is used on the separate disproof side. The source correspondence uses Finch’s definitions and signed-permutation convention.",
+        "domains": "M belongs to Matrix (Fin 6) (Fin 6) ℤ. Row and column indices in print run from 1 to 6. Lean separately ranges over both zero-based Fin 6 indices, and the two magnitudes are natural numbers.",
+        "evidence": {
+          "audit_sha256": "112a8a32905446b4728217123d1ac355bede934ff860ea170d79de0618515456",
+          "owner_pull_request": 1,
+          "proposal_sha256": "63041a5faa8d73bda043ef0e145f92d1013450a7036dda71b655309a32ad1292"
+        },
+        "nonvacuity": "The later pinned TrureTuring result supplies an order-six matrix and its integral inverse meeting all four premises. This witness makes the negation of the full nonexistence assertion concrete.",
+        "preparer": "site-publication-e82e6417a3db8f0807b023747f437405a9851c54",
+        "reviewer": "site-review-py7ZePo9FZ7gquy2ReoWyTHggSfZijfB9xDgR1-w6b0",
+        "source_sha256": "283e1d6a77308e8e36a3614b844449f17f3a7c15482ad27e91ba815b6b9800b5",
+        "target_digest": "976273609f59ca67c18ca09204d7db13cf00eac4045e578d78b69498a77d37ea"
+      },
       "source": {
         "authors": [
           "Steven Finch"
@@ -34,7 +58,7 @@
         "revision": "e82e6417a3db8f0807b023747f437405a9851c54",
         "sha256": "283e1d6a77308e8e36a3614b844449f17f3a7c15482ad27e91ba815b6b9800b5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "976273609f59ca67c18ca09204d7db13cf00eac4045e578d78b69498a77d37ea"
     }
   }
